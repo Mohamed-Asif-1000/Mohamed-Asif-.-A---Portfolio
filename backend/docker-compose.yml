@@ -1,0 +1,47 @@
+# Local development stack: a PostgreSQL database and the Django app.
+#
+# Quick start:
+#   docker compose up --build
+#   docker compose exec web python manage.py migrate
+#   docker compose exec web python manage.py createsuperuser
+#
+# `env_file` loads your local secrets from .env (copy .env.example to .env first).
+
+services:
+  # PostgreSQL database.
+  db:
+    image: postgres:16-alpine
+    environment:
+      # Database name, user and password created on first start.
+      POSTGRES_DB: asif_portfolio
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      # Named volume so data survives `docker compose down`.
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # Only report healthy once PostgreSQL accepts connections.
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Django application served by Gunicorn.
+  web:
+    build: .
+    env_file:
+      - .env
+    environment:
+      # Override DATABASE_URL so Django talks to the `db` service, not localhost.
+      DATABASE_URL: postgres://postgres:postgres@db:5432/asif_portfolio
+    ports:
+      # host_port:container_port
+      - "8000:8000"
+    depends_on:
+      db:
+        # Wait until the database passes its healthcheck before starting.
+        condition: service_healthy
+
+# Declare the named volume used by the db service above.
+volumes:
+  postgres_data:

@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+/* Map next/font variables onto Tailwind font utilities */
+@theme {
+  --font-sans: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+
+/* ==================================================== */
+/* =========           Base Styles            ========= */
+/* ==================================================== */
+
+:root{
+    --violet: #7c3aed;
+    --emerald: #34d399;
+    --blue: #60a5fa;
+}
+
+/* Base Body Styles */
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body{
+    background-color: #0a0f1e;
+    color: #f9fafb;
+    overflow-x: clip;
+}
+
+/* Keyboard focus is always visible, even when a component forgets a ring. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid rgba(167, 139, 250, 0.9);
+    outline-offset: 3px;
+}
+
+/* Skip link shown only when focused. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 10000;
+    transform: translateY(-150%);
+    border-radius: 0.5rem;
+    background: #7c3aed;
+    color: #fff;
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+/* The custom cursor is only enabled on devices with a fine pointer
+   (mouse/trackpad) once the Cursor component mounts. This keeps the
+   native cursor available if JS fails to load. */
+body.cursor-enabled {
+    cursor: none;
+}
+
+/* ==================================================== */
+/* ======   Motion / Pointer preference fallbacks ===== */
+/* ==================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+    .aurora-blob {
+        animation: none !important;
+    }
+}
+
+/* ==================================================== */
+/* =========       Custom Scroll Bar          ========= */
+/* ==================================================== */
+
+::-webkit-scrollbar{
+    width: 4px;
+}
+::-webkit-scrollbar-track{
+    background-color: #0a0f1e;
+}
+::-webkit-scrollbar-thumb{
+    background-color: #7c3aed;
+    border-radius: 2px;
+}
+
+/* ==================================================== */
+/* =========       Custom Cursor Styles       ========= */
+/* ==================================================== */
+
+/* Hidden until the Cursor component confirms a fine pointer */
+#cursor-outer,
+#cursor-dot {
+    display: none;
+}
+body.cursor-enabled #cursor-outer,
+body.cursor-enabled #cursor-dot {
+    display: block;
+}
+
+/* The outer ring — follows mouse with a slight delay */
+
+#cursor-outer{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid rgba(124,58,237,0.7);
+    border-radius: 50%;
+    pointer-events: none; /* doesn't block clicks */
+    z-index:9999;
+    transform: translate(-50%, -50%);
+    transition: width .2s , height .2s, border-color .2s, background .2s;
+    will-change: transform;
+}
+
+/* The inner dot — follows mouse instantly */
+
+#cursor-dot {
+    position:      fixed;
+    left:          0;
+    top:           0;
+    width:         8px;
+    height:        8px;
+    background:    #7c3aed;
+    border-radius: 50%;
+    pointer-events:none;
+    z-index:       9999;
+    transform:     translate(-50%, -50%);
+    box-shadow:    0 0 12px 4px rgba(124,58,237,.6), 0 0 30px 8px rgba(124,58,237,.2);
+    will-change:   transform;
+}
+
+/* Grow the outer ring when hovering interactive elements */
+body.cursor-hover #cursor-outer {
+    width: 46px;
+    height: 46px;
+    border-color: rgba(52,211,153,.8);
+    background: rgba(124,58,237,.08);
+}
+
+/* Spark Particles ( Click Effect ) */
+
+.spark {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    animation: sparkFade .55s ease-out forwards;
+}
+
+@keyframes sparkFade{
+    0% { opacity: 1; transform: scale(1) translate(0,0);}
+    100% { opacity: 0; transform: scale(0) translate(var(--tx), var(--ty));}
+}
+
+/* ==================================================== */
+/* =========     Global Background Canvas     ========= */
+/* ==================================================== */
+
+/* The particle canvas sits fixed behind everything */
+
+#bg-canvas{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+/* Aurora blob circles — the blurry coloured orbs in the background */
+
+.aurora-blob{
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .12;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+}
+
+.aurora-one {
+    animation: blob 20s ease-in-out infinite;
+}
+
+.aurora-two {
+    animation: blob 26s ease-in-out infinite 4s;
+}
+
+.aurora-three {
+    animation: blob 32s ease-in-out infinite 8s;
+}
+
+
+/* =========================================================================== */
+/* ============ All Section, Navbar and Footer sits above Canvas  ============ */
+/* =========================================================================== */
+
+section, footer {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==================================================== */
+/* ==============      TypoGraphy       =============== */
+/* ==================================================== */
+
+/* Adds a gradient underline after section headings */
+
+.section-heading::after{
+    content: '';
+    display: block;
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, #7c3aed, #34d399);
+}
+
+
+/* ======================================================================== */
+/* ========= Hero Section Profile Name Gradient Color Animation   ========= */
+/* ======================================================================== */
+
+
+/* Gradient text (violet → emerald → blue) */
+
+.gradient-text {
+  background:             linear-gradient(135deg, #a78bfa 0%, #34d399 50%, #60a5fa 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:        text;
+}
+
+
+
+/* ==================================================== */
+/* ============    Card Hover Effect      ============= */
+/* ==================================================== */
+.card-glow {
+  transition: box-shadow .3s, border-color .3s, transform .3s;
+}
+.card-glow:hover {
+  box-shadow:   0 0 30px rgba(124,58,237,.25), 0 0 60px rgba(52,211,153,.08);
+  border-color: rgba(124,58,237,.5) !important;
+  transform:    translateY(-4px);
+}
+
+/* ==================================================== */
+/* ========   TimeLine of Experience Section    ======= */
+/* ==================================================== */
+
+/* Gradient line running through the experience section */
+
+.timeline-line {
+  background: linear-gradient(180deg, #7c3aed, #34d399);
+}
+
+/* ==================================================== */
+/* =====    Skills Section Marquee Animation       ==== */
+/* ==================================================== */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marqueeReverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* ==================================================== */
+/* ==========   Aurora Blob Animation       =========== */
+/* ==================================================== */
+@keyframes blob {
+  0%   { transform: translate(0px, 0px) scale(1);      }
+  33%  { transform: translate(30px, -50px) scale(1.1); }
+  66%  { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1);      }
+}
