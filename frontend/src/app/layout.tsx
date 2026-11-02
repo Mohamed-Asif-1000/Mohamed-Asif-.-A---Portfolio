@@ -6,7 +6,7 @@ import Cursor from "@/components/ui/Cursor";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Assistant from "@/components/ui/Assistant";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site";
 import { fetchHero, resolveMediaUrl } from "@/lib/api";
 import type { HeroProfile } from "@/types/api";
@@ -67,9 +67,11 @@ async function getPersonStructuredData() {
     console.error("Failed to load hero for structured data:", error);
   }
 
-  const sameAs = [hero?.github_url, hero?.linkedin_url, hero?.leetcode_url].filter(
-    (url): url is string => Boolean(url),
-  );
+  const sameAs = [
+    hero?.github_url,
+    hero?.linkedin_url,
+    hero?.leetcode_url,
+  ].filter((url): url is string => Boolean(url));
 
   return {
     "@context": "https://schema.org",
