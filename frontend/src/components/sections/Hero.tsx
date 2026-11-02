@@ -152,7 +152,7 @@ export default function Hero({ data }: { data: HeroProfile | null }) {
               <h1 className="text-4xl md:text-6xl font-bold leading-tight">
                 Hi, I&apos;m{" "}
                 <span className="gradient-text">
-                  {data?.name || "Mohamed Asif. A"}
+                  {data?.name || "Mohamed Asif.A"}
                 </span>
               </h1>
             </motion.div>
