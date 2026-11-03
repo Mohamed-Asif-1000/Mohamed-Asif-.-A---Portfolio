@@ -69,7 +69,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASE_URL = os.environ.get('DATABASE_URL')
 if DATABASE_URL:
-    # Railway provides DATABASE_URL; local settings are used only when it is absent.
+    # A configured DATABASE_URL takes precedence over local database settings.
     DATABASES = {
         'default': dj_database_url.parse(DATABASE_URL, conn_max_age=600)
     }
