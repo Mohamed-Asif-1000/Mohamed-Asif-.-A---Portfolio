@@ -1,20 +1,24 @@
 <div align="center">
 
-# ✨ Asif Portfolio
-
-### A full-stack developer portfolio powered by Next.js and Django REST Framework
+# ✨ Mohamed Asif.A — Full Stack Developer Portfolio
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
-![React](https://img.shields.io/badge/React-19-149eca?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss)
-![Django](https://img.shields.io/badge/Django-6-092e20?logo=django)
-![Django REST Framework](https://img.shields.io/badge/Django_REST_Framework-API-a30000?logo=django)
-![Railway](https://img.shields.io/badge/Backend-Railway-8b5cf6?logo=railway)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss)
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6-092E20?logo=django)
+![Django REST Framework](https://img.shields.io/badge/Django_REST_Framework-API-red)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-Media-3448C5?logo=cloudinary)
 ![Vercel](https://img.shields.io/badge/Frontend-Vercel-black?logo=vercel)
-![Cloudinary](https://img.shields.io/badge/Media-Cloudinary-3448c5?logo=cloudinary)
+![Render](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render)
 
-**A responsive portfolio website with a Django-powered content management system, contact form, resume requests, and an optional AI assistant.**
+A modern, responsive, full-stack developer portfolio built with **Next.js, React, TypeScript, Tailwind CSS, Django, and Django REST Framework**.
+
+The project uses a Django-powered content management system (CMS), allowing portfolio content to be managed through the Django Admin Panel without directly modifying frontend code. The frontend retrieves content through REST APIs and presents it through a responsive interface with animations and interactive features.
+
+The application is deployed using **Vercel, Render, Neon PostgreSQL, and Cloudinary**.
 
 </div>
 
@@ -22,350 +26,709 @@
 
 ## 📑 Table of Contents
 
-- [📖 About This Project](#about-this-project)
-- [🏗️ System Architecture](#system-architecture)
-- [💡 Why I Built This Project](#why-i-built-this-project)
-- [🚀 Features](#features)
-- [⚙️ Tech Stack](#tech-stack)
-- [🎯 Project Highlights](#project-highlights)
-- [📂 Project Structure](#project-structure)
-- [🔄 How the Website Works](#how-the-website-works)
-- [📸 Screenshots](#screenshots)
-- [💻 Local Installation](#local-installation)
-- [🌍 Deployment](#deployment)
-- [🌟 Learning Outcomes](#learning-outcomes)
-- [📈 Possible Future Improvements](#possible-future-improvements)
-- [🙏 Credits](#credits)
-- [👨‍💻 Author](#author)
+- [🔗 Project Links](#-project-links)
+- [👨‍💻 About the Project](#-about-the-project)
+- [🏗️ System Architecture](#️-system-architecture)
+- [💡 Why I Built This Project](#-why-i-built-this-project)
+- [✨ Features](#-features)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [🌟 Project Highlights](#-project-highlights)
+- [📂 Repository Structure](#-repository-structure)
+- [⚙️ How the Website Works](#️-how-the-website-works)
+- [📸 Screenshots](#-screenshots)
+- [💻 Local Installation and Development](#-local-installation-and-development)
+- [🌐 Production Deployment](#-production-deployment)
+- [📌 Important Deployment Notes](#-important-deployment-notes)
+- [📚 Learning Outcomes](#-learning-outcomes)
+- [🔮 Future Improvements](#-future-improvements)
+- [🙏 Credits](#-credits)
+- [👤 Author](#-author)
 
 ---
 
-<a id="about-this-project"></a>
-## 📖 About This Project
+## 🔗 Project Links
 
-This repository contains my personal portfolio website and the CMS that powers it. The frontend is built with Next.js and React. A Django REST API provides the portfolio content, accepts contact and resume requests, and optionally connects to Google Gemini for portfolio questions.
-
-Rather than editing page copy directly in the frontend, I can manage portfolio content through Django admin. Hero profile links and Contact section details are configured separately, and uploaded images are delivered through Cloudinary when configured.
-
-The project is designed to run locally with SQLite and deploy as a Next.js frontend on Vercel with the Django backend and PostgreSQL on Railway.
+| Resource                | Link                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| 🌐 Live Portfolio       | [View Portfolio](https://mohamed-asif-portfolio-eta.vercel.app/)                      |
+| ⚙️ Backend API          | [Django API](https://mohamed-asif-portfolio.onrender.com/api/)                        |
+| ❤️ Backend Health Check | [API Health](https://mohamed-asif-portfolio.onrender.com/api/health/)                 |
+| 📦 GitHub Repository    | [View Source Code](https://github.com/Mohamed-Asif-1000/Mohamed-Asif-.-A---Portfolio) |
+| 👨‍💼 LinkedIn             | [Mohamed Asif.A](https://www.linkedin.com/)                                           |
 
 ---
 
-<a id="system-architecture"></a>
+## 👨‍💻 About the Project
+
+This portfolio is a full-stack web application developed to showcase my technical skills, projects, experience, education, and achievements.
+
+Instead of building a static portfolio, I developed a separate frontend and backend so that the website's content can be managed dynamically.
+
+The application consists of two main parts:
+
+**Frontend — Next.js**
+
+- Built with Next.js App Router, React, TypeScript, and Tailwind CSS.
+- Fetches portfolio content from the Django REST API.
+- Provides responsive layouts, animations, interactive sections, and forms.
+- Uses server-side rendering and data revalidation where appropriate.
+
+**Backend — Django and Django REST Framework**
+
+- Provides REST API endpoints for portfolio information.
+- Uses Django Admin as a content management system.
+- Stores portfolio information and form submissions in the database.
+- Handles contact messages, resume requests, and the optional AI assistant.
+- Integrates with Cloudinary for media storage.
+
+The production application uses Neon PostgreSQL for database hosting, Render for the Django backend, and Vercel for the Next.js frontend.
+
+---
+
 ## 🏗️ System Architecture
 
+### Production Architecture
+
+The application follows a separated frontend and backend architecture.
+
+| Service        | Platform        | Responsibility                            |
+| -------------- | --------------- | ----------------------------------------- |
+| Frontend       | Vercel          | Hosts the Next.js application             |
+| Backend        | Render          | Hosts the Django REST API                 |
+| Database       | Neon PostgreSQL | Stores portfolio content and submissions  |
+| Media Storage  | Cloudinary      | Stores and serves uploaded images         |
+| AI Integration | Google Gemini   | Powers the optional AI assistant          |
+| Source Control | GitHub          | Stores source code and deployment history |
+
+### Application Architecture
+
 ```mermaid
-flowchart LR
-    Visitor[Visitor browser] --> Frontend[Next.js on Vercel]
-    Frontend -->|Server-side REST requests| API[Django REST API on Railway]
-    API --> Database[(SQLite locally / PostgreSQL on Railway)]
-    API --> Admin[Django admin CMS]
-    API --> Media[Cloudinary media storage]
-    API -. optional .-> Gemini[Google Gemini API]
-    API -. optional owner alerts .-> SMTP[SMTP provider]
+flowchart TD
+    Visitor["🌐 Website Visitor"]
+    Admin["👨‍💻 Portfolio Admin"]
+
+    Frontend["Next.js Frontend<br/>Vercel"]
+    Backend["Django REST API<br/>Render"]
+    Database[("Neon PostgreSQL")]
+    Cloudinary["Cloudinary<br/>Media Storage"]
+    Gemini["Google Gemini API<br/>Optional AI Assistant"]
+    GitHub["GitHub Repository"]
+
+    Visitor --> Frontend
+    Admin --> Backend
+
+    Frontend -->|"API Requests"| Backend
+    Backend -->|"Read / Write"| Database
+    Backend -->|"Upload / Retrieve Media"| Cloudinary
+    Backend -->|"Assistant Requests"| Gemini
+
+    GitHub -->|"Deploy Frontend"| Frontend
+    GitHub -->|"Deploy Backend"| Backend
 ```
 
-```text
-Portfolio content workflow
-        │
-        ▼
-Django admin ── saves content ──► Database
-        │                            │
-        │ uploaded media             │ JSON API responses
-        ▼                            ▼
-   Cloudinary ◄────────────── Next.js server rendering
-                                      │
-                                      ▼
-                               Visitor's browser
+### Content Management Workflow
+
+Portfolio content is managed through Django Admin.
+
+```mermaid
+flowchart TD
+    Admin["Django Admin Panel"]
+    Database[("PostgreSQL Database")]
+    API["Django REST API"]
+    Next["Next.js Frontend"]
+    Browser["Visitor Browser"]
+
+    Admin -->|"Create / Update Content"| Database
+    Database --> API
+    API -->|"JSON Response"| Next
+    Next -->|"Render Portfolio Sections"| Browser
 ```
+
+This separation allows the portfolio content to be updated without modifying the frontend components for every content change.
 
 ---
 
-<a id="why-i-built-this-project"></a>
 ## 💡 Why I Built This Project
 
-I wanted a portfolio that is more than a static collection of pages. This project gives me a place to present my work while practicing how a frontend and backend fit together in a deployable application.
+I wanted to build a portfolio that demonstrates more than frontend development.
 
-It brings together a content-managed Django API, a typed Next.js frontend, uploaded media, visitor forms, and an optional AI feature. It also gives me a practical environment to test the complete workflow locally before deploying.
+A traditional static portfolio can display personal information and projects, but I wanted to understand how a complete web application works across frontend, backend, database, API integration, and deployment.
 
----
+Through this project, I focused on:
 
-<a id="features"></a>
-## 🚀 Features
-
-### 🖥️ Portfolio experience
-
-- Responsive sections for the hero, about, skills, experience, projects, education, certificates, achievements, testimonials, and contact.
-- Animated section entrances that replay when visitors return to a section.
-- Skills section uses six rotating category colors (Violet, Emerald, Sky Blue, Amber, Rose, and Cyan) and individually colored skill highlights that cycle every 900 ms while visible.
-- Hero typewriter roles managed in order through the Django admin.
-- Project case studies, technology filters, and animated stack labels capped at four rows without a “more” badge.
-- Accessible navigation, forms, dialogs, keyboard focus, and reduced-motion support.
-
-### 🛠️ Django admin CMS
-
-- Manage public portfolio content without editing frontend code.
-- Enter typewriter roles one per line in Hero Profile; keep its links separate from Contact Section links.
-- Upload and serve portfolio images through Cloudinary when configured.
-- Review contact messages and resume requests from the admin panel.
-
-### ✉️ Contact and resume requests
-
-- Validated contact form submissions are stored in Django.
-- Resume requests store the visitor's email for manual follow-up.
-- Resume files are not sent automatically and do not have a public download endpoint.
-- Optional owner email notifications can be configured later.
-
-### 🤖 Optional AI assistant
-
-- Answers questions using the portfolio data stored in Django.
-- Uses Google Gemini when a backend-only API key is configured.
-- Uses the public Contact Section for contact details and explains the manual resume-request process without exposing private submissions or public resume downloads.
-- Can be hidden from the frontend with an environment setting.
+- Building a modern frontend using Next.js and React.
+- Developing REST APIs using Django REST Framework.
+- Connecting the frontend and backend through API requests.
+- Managing website content through Django Admin.
+- Working with PostgreSQL in a production environment.
+- Integrating Cloudinary for image management.
+- Deploying a full-stack application using cloud platforms.
+- Understanding the practical workflow of developing and maintaining a full-stack application.
 
 ---
 
-<a id="tech-stack"></a>
-## ⚙️ Tech Stack
+## ✨ Features
+
+### 🌐 Portfolio Experience
+
+- Responsive portfolio layout for desktop, tablet, and mobile devices.
+- Dynamic hero section with profile information and roles.
+- About section with personal introduction.
+- Skills section organized by technology categories.
+- Experience and education sections.
+- Project showcase with individual project details.
+- Certificates and achievements.
+- Testimonials section.
+- Contact information and social media links.
+
+### 🎨 Animations and User Interface
+
+- Smooth animations using Framer Motion.
+- Interactive section transitions.
+- Animated hero role text.
+- Dynamic skill highlighting.
+- Responsive navigation.
+- Project filtering and interactive project cards.
+- Visual feedback for user interactions.
+- Accessibility considerations and reduced-motion support.
+
+### ⚙️ Django Content Management System
+
+- Manage portfolio content through Django Admin.
+- Add, update, and delete portfolio entries.
+- Manage hero profile information and role descriptions.
+- Manage skills, experience, education, projects, certificates, and achievements.
+- Update contact section information independently.
+- Store uploaded media through Cloudinary.
+
+### 📩 Contact and Resume Requests
+
+- Contact form integrated with the Django REST API.
+- Server-side input validation.
+- Request throttling to reduce abuse.
+- Honeypot protection for form submissions.
+- Resume request submission and storage for manual follow-up.
+
+### 🤖 Optional AI Assistant
+
+- Optional AI-powered portfolio assistant.
+- Integrates with the Google Gemini API through the Django backend.
+- Uses backend environment variables for API credentials.
+- Can be enabled or disabled through frontend configuration.
+- Includes request limits and response handling.
+
+---
+
+## 🛠️ Technology Stack
 
 ### Frontend
 
-| Technology | Use |
-| --- | --- |
-| Next.js 16 and React 19 | App Router, server rendering, and interactive sections |
-| TypeScript | Typed components and API responses |
-| Tailwind CSS 4 | Responsive styling |
-| Framer Motion | Section and interface animation |
-| React Icons and Lucide | Interface and social icons |
+| Technology                  | Purpose                                 |
+| --------------------------- | --------------------------------------- |
+| Next.js 16                  | React framework and application routing |
+| React 19                    | Component-based user interface          |
+| TypeScript 5                | Type safety                             |
+| Tailwind CSS 4              | Styling and responsive layouts          |
+| Framer Motion               | Animations and transitions              |
+| React Intersection Observer | Visibility-based interactions           |
+| Lucide React / React Icons  | Icons                                   |
+| Devicon                     | Technology icons                        |
+| Vercel Analytics            | Website analytics                       |
 
 ### Backend
 
-| Technology | Use |
-| --- | --- |
-| Django 6 | Backend application and admin CMS |
-| Django REST Framework | JSON API and request validation |
-| SQLite / PostgreSQL | Local and deployed data storage |
-| Cloudinary | Uploaded portfolio media |
-| WhiteNoise and Gunicorn | Static files and production serving |
-| Google Gemini | Optional portfolio assistant |
+| Technology            | Purpose                      |
+| --------------------- | ---------------------------- |
+| Python 3.12+          | Backend programming language |
+| Django 6              | Backend framework            |
+| Django REST Framework | REST API development         |
+| Gunicorn              | Production WSGI server       |
+| WhiteNoise            | Static file serving          |
+| Docker                | Containerization             |
 
-### Deployment and tooling
+### Database and Media
 
-- **Railway** — Django backend and PostgreSQL.
-- **Vercel** — Next.js frontend.
-- **Cloudinary** — image storage and delivery.
-- **Docker Compose** — optional local PostgreSQL and backend setup.
+| Technology | Purpose                    |
+| ---------- | -------------------------- |
+| SQLite     | Local development database |
+| PostgreSQL | Production database        |
+| Neon       | Managed PostgreSQL hosting |
+| Cloudinary | Image and media storage    |
+
+### AI and Deployment
+
+| Technology        | Purpose                                    |
+| ----------------- | ------------------------------------------ |
+| Google Gemini API | Optional AI assistant                      |
+| Vercel            | Frontend hosting                           |
+| Render            | Backend hosting                            |
+| Git and GitHub    | Version control and source code management |
 
 ---
 
-<a id="project-highlights"></a>
-## 🎯 Project Highlights
+## 🌟 Project Highlights
 
-- Separate frontend and backend responsibilities with a REST API between them.
-- Content is updated through Django admin, not hardcoded into every page section.
-- Public content endpoints support server-side rendering, cache revalidation, and optional-data fallbacks.
-- Contact and resume forms validate and rate-limit incoming requests.
-- Local development uses SQLite by default, while the production setup supports PostgreSQL.
-- Private assistant credentials stay in the backend environment.
+### 1. Separate Frontend and Backend
+
+The application uses Next.js for the frontend and Django REST Framework for the backend.
+
+This separation keeps the presentation layer independent from the business logic and database operations.
+
+### 2. Dynamic Content Management
+
+Portfolio information is managed through Django Admin rather than being hardcoded into frontend components.
+
+This makes it easier to maintain and update the website.
+
+### 3. REST API Integration
+
+The frontend communicates with the backend through REST API endpoints.
+
+The backend returns structured JSON data, which the frontend uses to render the portfolio sections.
+
+### 4. Production Database
+
+The project uses SQLite during local development and Neon PostgreSQL in production.
+
+This provides a separate development and production database environment.
+
+### 5. Cloud-Based Media Storage
+
+Cloudinary handles uploaded images and media instead of relying entirely on local server storage.
+
+### 6. Full-Stack Deployment
+
+The frontend and backend are deployed independently:
+
+- Frontend: Vercel
+- Backend: Render
+- Database: Neon PostgreSQL
+- Media: Cloudinary
 
 ---
 
-<a id="project-structure"></a>
-## 📂 Project Structure
+## 📂 Repository Structure
+
+The project is organized as a monorepo containing separate frontend and backend applications.
 
 ```text
-Asif-Portfolio/
-├── README.md
-├── screenshots/                 # Add portfolio screenshots here
+Mohamed-Asif-.-A---Portfolio/
+│
 ├── backend/
-│   ├── config/                  # Django settings and URL configuration
-│   ├── portfolio/               # Models, API, admin, migrations, and tests
+│   ├── config/
+│   ├── portfolio/
+│   ├── media/
+│   ├── staticfiles/
 │   ├── Dockerfile
 │   ├── docker-compose.yml
 │   ├── manage.py
-│   └── README.md                # Backend setup and deployment guide
-└── frontend/
-    ├── src/
-    │   ├── app/                 # App Router pages, layout, and metadata
-    │   ├── components/
-    │   │   ├── layout/          # Navigation and footer
-    │   │   ├── sections/        # Portfolio sections
-    │   │   └── ui/              # Shared UI and assistant
-    │   ├── lib/                 # API client and utilities
-    │   └── types/               # API response types
-    ├── package.json
-    └── README.md                # Frontend setup and deployment guide
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── README.md
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   │   ├── layout/
+│   │   │   ├── sections/
+│   │   │   └── ui/
+│   │   ├── lib/
+│   │   └── types/
+│   ├── .env.example
+│   ├── package.json
+│   ├── next.config.ts
+│   └── README.md
+│
+├── screenshots/
+│
+└── README.md
 ```
 
+### Directory Responsibilities
+
+| Directory                  | Description                                                      |
+| -------------------------- | ---------------------------------------------------------------- |
+| `backend/config/`          | Django project configuration                                     |
+| `backend/portfolio/`       | Portfolio application, models, serializers, views, and API logic |
+| `frontend/src/app/`        | Next.js App Router pages and layouts                             |
+| `frontend/src/components/` | Reusable UI components and portfolio sections                    |
+| `frontend/src/lib/`        | API utilities and shared frontend logic                          |
+| `frontend/src/types/`      | TypeScript types and interfaces                                  |
+| `frontend/public/`         | Static frontend assets                                           |
+| `screenshots/`             | Project screenshots used in documentation                        |
+
+For detailed setup instructions, refer to the individual README files:
+
+- [Frontend Documentation](frontend/README.md)
+- [Backend Documentation](backend/README.md)
+
 ---
 
-<a id="how-the-website-works"></a>
-## 🔄 How the Website Works
+## ⚙️ How the Website Works
 
-1. **Manage content:** sign in to Django admin and add or update portfolio records.
-2. **Store content:** Django saves the records to the local database or Railway PostgreSQL.
-3. **Serve media:** backend-managed uploads use Cloudinary when its credentials are configured.
-4. **Render the site:** Next.js requests portfolio data from the Django API and renders the page.
-5. **Handle visitor forms:** contact and resume request submissions are stored in Django admin.
-6. **Answer questions (optional):** when enabled and configured, the assistant uses portfolio records as context for Gemini.
+### 1. Portfolio Content Management
 
-> **Local and deployed content are separate.** Records entered in your local Django admin do not automatically appear in the Railway database.
+The administrator logs into Django Admin and manages portfolio information.
+
+The content is stored in the configured database.
+
+### 2. API Communication
+
+The Django REST Framework exposes endpoints that return portfolio information as JSON.
+
+The Next.js frontend requests the required information from these endpoints.
+
+### 3. Frontend Rendering
+
+The frontend uses the API responses to display the portfolio sections.
+
+Server-side data fetching and revalidation help keep the rendered content synchronized with backend data.
+
+### 4. Contact Form Submission
+
+Visitors can submit messages through the contact form.
+
+The frontend sends the form data to the Django API, where it is validated and stored.
+
+### 5. Resume Requests
+
+Visitors can submit a resume request.
+
+The backend validates and stores the request for manual follow-up.
+
+### 6. AI Assistant
+
+When enabled, the frontend sends assistant questions to the Django backend.
+
+The backend communicates with the Gemini API and returns the generated response.
 
 ---
 
-<a id="screenshots"></a>
 ## 📸 Screenshots
 
-Add your screenshots to the root-level `screenshots/` folder. Suggested filenames:
+Screenshots will be maintained in the root `screenshots/` directory.
 
-| Portfolio Homepage | Projects |
-| --- | --- |
-| **Homepage** — `screenshots/homepage.png`<br><br>*Screenshot will be added here.* | **Projects** — `screenshots/projects.png`<br><br>*Screenshot will be added here.* |
+Add screenshots of the following sections as they become available:
 
-| About and Skills | Contact |
-| --- | --- |
-| **About / Skills** — `screenshots/about-skills.png`<br><br>*Screenshot will be added here.* | **Contact** — `screenshots/contact.png`<br><br>*Screenshot will be added here.* |
+| Screenshot       | Description                         |
+| ---------------- | ----------------------------------- |
+| `home.png`       | Portfolio homepage and hero section |
+| `about.png`      | About section                       |
+| `skills.png`     | Skills and technologies             |
+| `projects.png`   | Project showcase                    |
+| `experience.png` | Experience and education            |
+| `contact.png`    | Contact section                     |
+| `mobile.png`     | Mobile responsive layout            |
+| `admin.png`      | Django Admin content management     |
 
-| Django Admin | Mobile Layout |
-| --- | --- |
-| **Admin CMS** — `screenshots/admin.png`<br><br>*Screenshot will be added here.* | **Mobile** — `screenshots/mobile.png`<br><br>*Screenshot will be added here.* |
+Example Markdown syntax:
 
-When you add an image, replace the placeholder text in that cell with an image, for example:
-
-```html
-<img src="./screenshots/homepage.png" alt="Portfolio homepage" width="600">
+```markdown
+![Portfolio Homepage](screenshots/home.png)
 ```
 
 ---
 
-<a id="local-installation"></a>
-## 💻 Local Installation
+## 💻 Local Installation and Development
 
-### Requirements
+Follow these instructions to run the project locally.
 
-- Python 3.12 or newer.
-- Node.js 20.19 or newer.
-- PowerShell on Windows (commands below use PowerShell syntax).
+### Prerequisites
 
-### 1. Set up the backend
+Install the following tools before starting:
 
-From the repository root:
+| Tool       | Recommended Version            |
+| ---------- | ------------------------------ |
+| Python     | 3.12 or later                  |
+| Node.js    | 20.19 or later                 |
+| npm        | Comes with Node.js             |
+| Git        | Latest stable version          |
+| PostgreSQL | Optional for local development |
+
+The backend uses SQLite by default for local development, so a local PostgreSQL installation is not required for the basic setup.
+
+### 1. Clone the Repository
+
+```powershell
+git clone https://github.com/Mohamed-Asif-1000/Mohamed-Asif-.-A---Portfolio.git
+
+cd Mohamed-Asif-.-A---Portfolio
+```
+
+### 2. Backend Setup
+
+Open a PowerShell terminal:
 
 ```powershell
 cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Set a private `SECRET_KEY` in `backend/.env`. SQLite is the local default, so PostgreSQL is optional. Configure Cloudinary if you want admin uploads to be stored and delivered; configure `GEMINI_API_KEY` only if you want assistant answers.
+Create a virtual environment:
+
+```powershell
+python -m venv venv
+```
+
+Activate the virtual environment:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Create your local environment file using the example:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Update the `.env` file with the required local configuration.
+
+Run database migrations:
 
 ```powershell
 python manage.py migrate
+```
+
+Create a Django administrator account:
+
+```powershell
 python manage.py createsuperuser
+```
+
+Start the backend development server:
+
+```powershell
 python manage.py runserver
 ```
 
-The backend is available at:
+Backend development server:
 
-- **API:** http://127.0.0.1:8000/api/
-- **Django admin:** http://127.0.0.1:8000/admin/
-- **Health check:** http://127.0.0.1:8000/api/health/
+```text
+http://127.0.0.1:8000/
+```
 
-### 2. Set up the frontend
+Django Admin:
 
-Open a second PowerShell window at the repository root:
+```text
+http://127.0.0.1:8000/admin/
+```
+
+### 3. Frontend Setup
+
+Open another PowerShell terminal:
 
 ```powershell
 cd frontend
-if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+```
+
+Install dependencies:
+
+```powershell
 npm ci
+```
+
+Create the frontend environment file:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Configure the required environment variables.
+
+Start the Next.js development server:
+
+```powershell
 npm run dev
 ```
 
-Visit http://localhost:3000. The frontend's local API URL should be `http://127.0.0.1:8000/api`.
+Frontend development server:
 
-> For the full environment-variable reference and individual workflows, see the [backend guide](./backend/README.md) and [frontend guide](./frontend/README.md).
+```text
+http://localhost:3000/
+```
 
----
+### 4. Run Both Applications
 
-<a id="deployment"></a>
-## 🌍 Deployment
+Keep both terminal windows running:
 
-### 🚂 Railway — backend
+| Application      | Local URL                      |
+| ---------------- | ------------------------------ |
+| Next.js Frontend | `http://localhost:3000/`       |
+| Django Backend   | `http://127.0.0.1:8000/`       |
+| Django Admin     | `http://127.0.0.1:8000/admin/` |
 
-1. Create a Railway project and set the backend service root to `backend`.
-2. Add a Railway PostgreSQL database.
-3. Configure the Django secret, production hosts, frontend CORS/CSRF origins, and Cloudinary credentials.
-4. Deploy the backend, run migrations, and create a Django superuser from the service shell.
-5. Enter the deployment's public portfolio content through the Railway admin.
+For more detailed configuration and troubleshooting, refer to:
 
-### ▲ Vercel — frontend
-
-1. Import the repository into Vercel and set the project root to `frontend`.
-2. Set `NEXT_PUBLIC_API_URL` to the Railway API URL ending with `/api`.
-3. Set `NEXT_PUBLIC_SITE_URL` to the public frontend URL.
-4. Keep the Railway API reachable during the Vercel build because the page loads portfolio data from Django.
-5. If the Vercel domain changes, update the backend CORS and CSRF trusted origins.
-
-See the detailed [Railway deployment guide](./backend/README.md#deployment-railway) and [Vercel deployment guide](./frontend/README.md#deployment-vercel) before deploying.
+- [Frontend README](frontend/README.md)
+- [Backend README](backend/README.md)
 
 ---
 
-<a id="learning-outcomes"></a>
-## 🌟 Learning Outcomes
+## 🌐 Production Deployment
 
-This project demonstrates practical experience with:
+The production application uses separate hosting services for the frontend, backend, database, and media storage.
 
-- Full-stack application structure and REST API integration.
-- Django models, admin workflows, serializers, and API views.
-- Next.js server rendering and typed data fetching.
-- Environment-based configuration for local and hosted environments.
-- Media storage, form validation, and request throttling.
-- Deploying a split frontend/backend application.
+### Production Services
+
+| Component     | Platform   | Configuration                   |
+| ------------- | ---------- | ------------------------------- |
+| Frontend      | Vercel     | Next.js application             |
+| Backend       | Render     | Django application using Docker |
+| Database      | Neon       | PostgreSQL                      |
+| Media Storage | Cloudinary | Uploaded images and media       |
+
+### 1. Database — Neon PostgreSQL
+
+Neon provides the managed PostgreSQL database used by the production backend.
+
+The backend connects to Neon using the `DATABASE_URL` environment variable.
+
+### 2. Backend — Render
+
+The Django backend is deployed on Render using Docker.
+
+Production backend:
+
+```text
+https://mohamed-asif-portfolio.onrender.com
+```
+
+API base URL:
+
+```text
+https://mohamed-asif-portfolio.onrender.com/api/
+```
+
+Health check:
+
+```text
+https://mohamed-asif-portfolio.onrender.com/api/health/
+```
+
+The Docker configuration handles the backend startup process, including database migrations and starting the Gunicorn server.
+
+### 3. Frontend — Vercel
+
+The Next.js frontend is deployed on Vercel.
+
+Live portfolio:
+
+```text
+https://mohamed-asif-portfolio-eta.vercel.app/
+```
+
+The frontend communicates with the Render backend through the configured API URL.
+
+### 4. Required Environment Configuration
+
+The frontend requires the production backend API URL:
+
+```env
+NEXT_PUBLIC_API_URL=https://mohamed-asif-portfolio.onrender.com/api
+```
+
+The backend requires the production database connection and the appropriate security, CORS, CSRF, and media-storage configuration.
+
+Refer to the individual frontend and backend README files for the complete environment variable lists and deployment instructions.
 
 ---
 
-<a id="possible-future-improvements"></a>
-## 📈 Possible Future Improvements
+## 📌 Important Deployment Notes
 
-- Add owner email notifications when a transactional email provider is selected.
-- Add automated browser-level checks for the most important visitor workflows.
-- Expand the portfolio with new projects, case studies, and screenshots.
-- Review caching and shared throttling if the backend grows beyond a single process.
+- Local development and production use separate database environments.
+- Local SQLite data is not automatically transferred to the production Neon PostgreSQL database.
+- Portfolio content must be created or updated in the production Django Admin when working with the deployed website.
+- The frontend must use the correct production API URL.
+- Backend CORS and CSRF trusted origins must include the deployed frontend domain.
+- Secret keys, database URLs, Cloudinary secrets, and Gemini API keys must remain in backend environment variables.
+- Variables prefixed with `NEXT_PUBLIC_` are exposed to the frontend and must never contain private credentials.
+- The AI assistant is optional and depends on its frontend setting and backend Gemini configuration.
+- Render's free hosting plan may have service availability and performance limitations, including possible delays when a service wakes from inactivity.
 
 ---
 
-<a id="credits"></a>
+## 📚 Learning Outcomes
+
+Developing this project helped me gain practical experience in several areas of full-stack development.
+
+### Frontend Development
+
+- Building responsive interfaces using Next.js and React.
+- Working with TypeScript and reusable components.
+- Implementing animations and interactive UI elements.
+- Fetching and displaying data from REST APIs.
+- Managing frontend environment variables.
+- Understanding server-side rendering and data revalidation.
+
+### Backend Development
+
+- Building REST APIs using Django REST Framework.
+- Designing Django models and serializers.
+- Managing content through Django Admin.
+- Implementing form validation and request throttling.
+- Working with environment-based configuration.
+- Integrating third-party APIs.
+
+### Database and Storage
+
+- Working with SQLite and PostgreSQL.
+- Connecting Django to a managed PostgreSQL database.
+- Managing uploaded media through Cloudinary.
+- Understanding the separation between local and production data.
+
+### Deployment and Development Workflow
+
+- Managing source code using Git and GitHub.
+- Deploying frontend applications through Vercel.
+- Deploying Django applications through Render.
+- Using Docker for backend deployment.
+- Configuring production environment variables.
+- Troubleshooting deployment and API integration issues.
+
+---
+
+## 🔮 Future Improvements
+
+Some improvements planned for future development include:
+
+- Expand automated testing for frontend and backend functionality.
+- Improve error monitoring and application logging.
+- Add more detailed project case studies.
+- Improve performance and loading behavior.
+- Expand accessibility testing.
+- Improve CI/CD workflows.
+- Add further analytics and usage insights.
+
+---
+
 ## 🙏 Credits
 
-- **Next.js**, **React**, and **TypeScript** — frontend framework and language.
-- **Django** and **Django REST Framework** — backend and API.
-- **Tailwind CSS** — styling utilities.
-- **Framer Motion** — animation library.
-- **Lucide React** and **React Icons** — interface icons.
-- **Cloudinary** — media storage and delivery.
-- **Railway** and **Vercel** — deployment platforms.
-- **Google Gemini** — optional assistant model provider.
+This project was developed independently as part of my learning and practical experience in full-stack web development.
+
+I used official documentation, developer resources, and development tools throughout the process.
+
+Special thanks to the open-source communities behind the technologies used in this project.
 
 ---
 
-<a id="author"></a>
-## 👨‍💻 Author
+## 👤 Author
 
-### Mohamed Asif A
+**Mohamed Asif.A**
 
-Python and Django full-stack developer.
+Python Full Stack Developer
 
-Portfolio identity and links are maintained through Django admin.
+- 🌐 Portfolio: [View Live Website](https://mohamed-asif-portfolio-eta.vercel.app/)
+- 💻 GitHub: [Mohamed-Asif-1000](https://github.com/Mohamed-Asif-1000)
+- 💼 LinkedIn: [Connect on LinkedIn](www.linkedin.com/in/mohamed-asif-a-14162326atm)
 
 ---
 
-<div align="center">
-
-### ⭐ Thanks for visiting
-
-If you find this project interesting, consider giving the repository a star.
-
-</div>
+⭐ If you find this project interesting, feel free to explore the repository and share your feedback.
