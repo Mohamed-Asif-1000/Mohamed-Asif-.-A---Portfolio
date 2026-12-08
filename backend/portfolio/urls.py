@@ -4,6 +4,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path('', views.APIRootView.as_view(), name='api-root'),
     path('hero/', views.HeroProfileView.as_view(), name='hero'),
     path('about/', views.AboutView.as_view(), name='about'),
     path('contact-section/', views.ContactSectionView.as_view(), name='contact-section'),

@@ -9,6 +9,7 @@ from django.db.models import F
 from django.core.cache import cache
 from django.utils import timezone
 from rest_framework import generics, status
+from rest_framework.reverse import reverse
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.serializers import Serializer, CharField
@@ -46,6 +47,19 @@ class AssistantRateThrottle(AnonRateThrottle):
 
 class AssistantQuestionSerializer(Serializer):
     question = CharField(min_length=3, max_length=300, trim_whitespace=True)
+
+
+class APIRootView(APIView):
+    def get(self, request, *args, **kwargs):
+        endpoint_names = (
+            'hero', 'about', 'contact-section', 'skills', 'experience',
+            'projects', 'education', 'certificates', 'achievements',
+            'testimonials', 'resume-request', 'contact', 'health', 'assistant',
+        )
+        return Response({
+            name.replace('-', '_'): reverse(name, request=request)
+            for name in endpoint_names
+        })
 
 
 def _reserve_daily_assistant_usage(usage_date, daily_limit):

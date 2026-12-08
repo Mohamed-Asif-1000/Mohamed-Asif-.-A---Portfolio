@@ -320,10 +320,13 @@ All API endpoints are mounted under `/api/`.
 
 The application routes are defined in `portfolio/urls.py`, while the Django administration interface is available under `/admin/`.
 
+The API index at [`/api/`](https://mohamed-asif-portfolio.onrender.com/api/) lists the available endpoints and links to each one.
+
 ### Public Portfolio Endpoints
 
 | Method | Endpoint                | Purpose                                                   |
 | ------ | ----------------------- | --------------------------------------------------------- |
+| `GET`  | `/api/`                 | Lists the available API endpoints.                        |
 | `GET`  | `/api/hero/`            | Retrieves the hero profile. Returns 404 until configured. |
 | `GET`  | `/api/about/`           | Retrieves About content. Returns 404 until configured.    |
 | `GET`  | `/api/contact-section/` | Retrieves contact copy and public contact details.        |

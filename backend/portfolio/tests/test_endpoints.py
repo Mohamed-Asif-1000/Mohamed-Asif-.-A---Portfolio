@@ -29,6 +29,19 @@ class ListEndpointTests(BaseAPITestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
 
+    def test_api_root_lists_available_endpoints(self):
+        response = self.client.get('/api/')
+
+        self.assertEqual(response.status_code, 200)
+        endpoints = response.json()
+        self.assertEqual(set(endpoints), {
+            'hero', 'about', 'contact_section', 'skills', 'experience',
+            'projects', 'education', 'certificates', 'achievements',
+            'testimonials', 'resume_request', 'contact', 'health', 'assistant',
+        })
+        self.assertEqual(endpoints['hero'], 'http://testserver/api/hero/')
+        self.assertEqual(endpoints['health'], 'http://testserver/api/health/')
+
     def test_hero_and_about_return_200_with_data(self):
         self.assertEqual(self.client.get('/api/hero/').status_code, 200)
         self.assertEqual(self.client.get('/api/about/').status_code, 200)

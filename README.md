@@ -51,10 +51,10 @@ The application is deployed using **Vercel, Render, Neon PostgreSQL, and Cloudin
 | Resource                | Link                                                                                  |
 | ----------------------- | ------------------------------------------------------------------------------------- |
 | 🌐 Live Portfolio       | [View Portfolio](https://mohamed-asif-portfolio-eta.vercel.app/)                      |
-| ⚙️ Backend API          | [Django API](https://mohamed-asif-portfolio.onrender.com/api/)                        |
+| ⚙️ Backend API          | [API Endpoint Index](https://mohamed-asif-portfolio.onrender.com/api/)                |
 | ❤️ Backend Health Check | [API Health](https://mohamed-asif-portfolio.onrender.com/api/health/)                 |
 | 📦 GitHub Repository    | [View Source Code](https://github.com/Mohamed-Asif-1000/Mohamed-Asif-.-A---Portfolio) |
-| 👨‍💼 LinkedIn             | [Mohamed Asif.A](https://www.linkedin.com/)                                           |
+| 👨‍💼 LinkedIn             | [Mohamed Asif.A](https://www.linkedin.com/in/mohamed-asif-a-14162326atm)              |
 
 ---
 
@@ -408,26 +408,60 @@ The backend communicates with the Gemini API and returns the generated response.
 
 ## 📸 Screenshots
 
-Screenshots will be maintained in the root `screenshots/` directory.
+The screenshots below show the portfolio's main sections and its AI assistant.
 
-Add screenshots of the following sections as they become available:
-
-| Screenshot       | Description                         |
-| ---------------- | ----------------------------------- |
-| `home.png`       | Portfolio homepage and hero section |
-| `about.png`      | About section                       |
-| `skills.png`     | Skills and technologies             |
-| `projects.png`   | Project showcase                    |
-| `experience.png` | Experience and education            |
-| `contact.png`    | Contact section                     |
-| `mobile.png`     | Mobile responsive layout            |
-| `admin.png`      | Django Admin content management     |
-
-Example Markdown syntax:
-
-```markdown
-![Portfolio Homepage](screenshots/home.png)
-```
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/homepage.png" alt="Portfolio homepage and hero section" width="600">
+      <br><strong>Homepage</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/about.png" alt="About section" width="600">
+      <br><strong>About</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/skills.png" alt="Skills and technologies" width="600">
+      <br><strong>Skills</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/experience.png" alt="Work experience section" width="600">
+      <br><strong>Experience</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/projects.png" alt="Project showcase" width="600">
+      <br><strong>Projects</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/education.png" alt="Education section" width="600">
+      <br><strong>Education</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/certificates.png" alt="Certificates section" width="600">
+      <br><strong>Certificates</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/milestone.png" alt="Portfolio milestones" width="600">
+      <br><strong>Milestones</strong>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/contact-section.png" alt="Contact section and message form" width="600">
+      <br><strong>Contact</strong>
+    </td>
+    <td align="center">
+      <img src="screenshots/AI-Assistant.png" alt="Portfolio AI assistant" width="600">
+      <br><strong>AI Assistant</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -727,7 +761,7 @@ Python Full Stack Developer
 
 - 🌐 Portfolio: [View Live Website](https://mohamed-asif-portfolio-eta.vercel.app/)
 - 💻 GitHub: [Mohamed-Asif-1000](https://github.com/Mohamed-Asif-1000)
-- 💼 LinkedIn: [Connect on LinkedIn](www.linkedin.com/in/mohamed-asif-a-14162326atm)
+- 💼 LinkedIn: [Connect on LinkedIn](https://www.linkedin.com/in/mohamed-asif-a-14162326atm)
 
 ---
 
